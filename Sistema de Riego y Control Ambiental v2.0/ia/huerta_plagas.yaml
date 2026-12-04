@@ -1,0 +1,9 @@
+path: ./dataset_huerta
+train: images/train
+val: images/val
+names:
+0: pulgon
+1: mosca_blanca
+2: acaro
+3: oruga
+4: babosa

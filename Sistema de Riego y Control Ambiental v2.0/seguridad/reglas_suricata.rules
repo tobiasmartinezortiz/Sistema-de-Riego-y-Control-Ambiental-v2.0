@@ -1,0 +1,12 @@
+alert tcp !$IOT_VLAN any -> $BROKER_IP 8883 (
+msg:"Conexion a broker MQTT desde fuera de VLAN IoT";
+flow:to_server;
+classtype:policy-violation;
+sid:1000001; rev:1;
+)
+alert tls $IOT_VLAN any -> $BROKER_IP 8883 (
+msg:"Intento de conexion MQTT sin certificado cliente valido";
+tls.subject:!"CN=esp32-";
+classtype:attempted-recon;
+sid:1000002; rev:1;
+)
